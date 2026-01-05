@@ -1,0 +1,34 @@
+# --- TASK 1: INDEPENDENT SCRIPT ---
+import pandas as pd
+import numpy as np
+import seaborn as sns
+import matplotlib.pyplot as plt
+from scipy import stats
+import warnings
+
+warnings.filterwarnings('ignore')
+
+# 1. LOAD DATA (Upload 'calories.csv' before running)
+df = pd.read_csv('calories.csv')
+
+# 2. ANALYSIS
+num_cols = df.select_dtypes(include=np.number).columns
+
+print("--- Skewness & Kurtosis Analysis ---")
+print("Skewness:\n", df[num_cols].skew())
+print("\nKurtosis:\n", df[num_cols].kurt())
+
+# 3. VISUALIZATION
+print("\nGenerating Plots...")
+for col in num_cols:
+    fig, axes = plt.subplots(1, 2, figsize=(12, 5))
+    
+    # Violin Plot
+    sns.violinplot(x=df[col], ax=axes[0], color='skyblue')
+    axes[0].set_title(f'Violin Plot: {col}')
+    
+    # QQ-Plot
+    stats.probplot(df[col], dist="norm", plot=axes[1])
+    axes[1].set_title(f'QQ-Plot: {col}')
+    
+    plt.show()
